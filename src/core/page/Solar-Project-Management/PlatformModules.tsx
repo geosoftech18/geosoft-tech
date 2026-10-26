@@ -16,6 +16,7 @@ import {
   Cpu,
   ChevronLeft,
   ChevronRight,
+  Monitor,
 } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
@@ -77,6 +78,15 @@ const modules: Module[] = [
     iconColor: '#f43f5e',
     borderColor: 'rgba(244,63,94,0.2)',
     bgColor: 'rgba(244,63,94,0.08)',
+  },
+  {
+    icon: Monitor,
+    title: 'RMS',
+    description:
+      'Remote Monitoring System for solar installations, tracking daily progress, and monitoring performance.',
+    iconColor: '#8b5cf6',
+    borderColor: 'rgba(139,92,246,0.2)',
+    bgColor: 'rgba(139,92,246,0.08)',
   },
   {
     icon: Package,

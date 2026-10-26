@@ -119,8 +119,8 @@ const Footer = (props: Props) => {
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
-                  Website Maintenance
+                <a href="/solar-project-management" className="hover:text-primary transition-colors">
+                  Solar Project Management
                 </a>
               </li>
              

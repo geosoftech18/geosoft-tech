@@ -2,32 +2,26 @@
 
 import { useState } from 'react';
 
-import { CheckCircle2, Loader2, Send, Calendar, Phone, Mail, Building2, Users, MessageSquare } from 'lucide-react';
+import { CheckCircle2, Loader2, Send, Calendar, Phone, Mail, Users, MessageSquare, Clock } from 'lucide-react';
 
+/** UI-only demo host. Never included in the form payload or emails. */
+const DEMO_HOST = {
+  name: 'Priya Deshmukh',
+  role: 'Solar Demo Specialist',
+  image:
+    'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=256&h=256&q=80',
+};
 
-
-const companyTypes = [
-  'Solar EPC Company',
-  'Sales Team / Lead Management',
-  'Survey Engineering Team',
-  'Proposal / Design Team',
-  'Project Management Team',
-  'Installation Team',
-  'QC / Inspection Team',
-  'Finance / Operations Team',
-  'Rooftop Solar Company',
-  'Other',
-];
-
-const teamSizes = ['1–5 people', '6–20 people', '21–50 people', '51–100 people', '100+ people'];
+type Meridiem = 'AM' | 'PM';
 
 type FormState = {
   full_name: string;
   email: string;
   phone: string;
-  company_name: string;
-  company_type: string;
-  team_size: string;
+  demo_date: string;
+  demo_hour: string;
+  demo_minute: string;
+  demo_period: Meridiem;
   message: string;
 };
 
@@ -35,11 +29,32 @@ const empty: FormState = {
   full_name: '',
   email: '',
   phone: '',
-  company_name: '',
-  company_type: '',
-  team_size: '',
+  demo_date: '',
+  demo_hour: '',
+  demo_minute: '',
+  demo_period: 'AM',
   message: '',
 };
+
+const hours = Array.from({ length: 12 }, (_, index) => String(index + 1));
+const minutes = Array.from({ length: 60 }, (_, index) => String(index).padStart(2, '0'));
+
+function to24HourTime(hour: string, minute: string, period: Meridiem) {
+  let hours24 = Number(hour);
+  if (period === 'AM') {
+    hours24 = hours24 === 12 ? 0 : hours24;
+  } else {
+    hours24 = hours24 === 12 ? 12 : hours24 + 12;
+  }
+  return `${String(hours24).padStart(2, '0')}:${minute}`;
+}
+
+function todayIsoDate() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${month}-${day}`;
+}
 
 export default function DemoForm() {
   const [form, setForm] = useState<FormState>(empty);
@@ -47,7 +62,11 @@ export default function DemoForm() {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const slotSelected = Boolean(form.demo_date && form.demo_hour && form.demo_minute);
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
@@ -62,7 +81,14 @@ export default function DemoForm() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          full_name: form.full_name,
+          email: form.email,
+          phone: form.phone,
+          demo_date: form.demo_date,
+          demo_time: to24HourTime(form.demo_hour, form.demo_minute, form.demo_period),
+          message: form.message,
+        }),
       });
 
       const result = await response.json();
@@ -92,7 +118,7 @@ export default function DemoForm() {
         </div>
         <h3 className="text-2xl font-bold text-white mb-3">Demo Booked Successfully!</h3>
         <p className="text-slate-400 max-w-sm leading-relaxed mb-6">
-          Our team will reach out within 24 hours to schedule your personalised Solar Management walkthrough.
+          Our team will reach out within 24 hours to confirm your Solar Management walkthrough.
         </p>
         <button
           onClick={() => setSuccess(false)}
@@ -141,7 +167,7 @@ export default function DemoForm() {
         </div>
 
         {/* Phone */}
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 sm:col-span-2">
           <label className="text-sm font-medium text-slate-300 flex items-center gap-1.5">
             <Phone className="w-3.5 h-3.5 text-orange-400" />
             Phone Number <span className="text-orange-500">*</span>
@@ -157,57 +183,77 @@ export default function DemoForm() {
           />
         </div>
 
-        {/* Company Name */}
+        {/* Demo Date */}
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-slate-300 flex items-center gap-1.5">
-            <Building2 className="w-3.5 h-3.5 text-orange-400" />
-            Company Name <span className="text-orange-500">*</span>
+          <label htmlFor="demo_date" className="text-sm font-medium text-slate-300 flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-orange-400" />
+            Preferred Date <span className="text-orange-500">*</span>
           </label>
           <input
-            name="company_name"
-            value={form.company_name}
+            id="demo_date"
+            name="demo_date"
+            type="date"
+            value={form.demo_date}
             onChange={handleChange}
             required
-            placeholder="SunPower EPC Ltd."
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-orange-500/50 focus:bg-white/8 transition-all"
+            min={todayIsoDate()}
+            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/50 focus:bg-white/8 transition-all [color-scheme:dark]"
           />
         </div>
 
-        {/* Company Type */}
+        {/* Demo Time — 12-hour clock */}
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-slate-300">
-            Company Type <span className="text-orange-500">*</span>
+          <label className="text-sm font-medium text-slate-300 flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-orange-400" />
+            Preferred Time <span className="text-orange-500">*</span>
           </label>
-          <select
-            name="company_type"
-            value={form.company_type}
-            onChange={handleChange}
-            required
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/50 focus:bg-white/8 transition-all appearance-none cursor-pointer"
-            style={{ colorScheme: 'dark' }}
-          >
-            <option value="" disabled className="bg-slate-900">Select company type</option>
-            {companyTypes.map((t) => (
-              <option key={t} value={t} className="bg-slate-900">{t}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* Team Size */}
-        <div className="space-y-1.5">
-          <label className="text-sm font-medium text-slate-300">Team Size</label>
-          <select
-            name="team_size"
-            value={form.team_size}
-            onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/50 focus:bg-white/8 transition-all appearance-none cursor-pointer"
-            style={{ colorScheme: 'dark' }}
-          >
-            <option value="" className="bg-slate-900">Select team size</option>
-            {teamSizes.map((s) => (
-              <option key={s} value={s} className="bg-slate-900">{s}</option>
-            ))}
-          </select>
+          <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
+            <select
+              name="demo_hour"
+              value={form.demo_hour}
+              onChange={handleChange}
+              required
+              aria-label="Hour"
+              className="w-full px-3 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/50 focus:bg-white/8 transition-all appearance-none cursor-pointer"
+              style={{ colorScheme: 'dark' }}
+            >
+              <option value="" disabled className="bg-slate-900">Hour</option>
+              {hours.map((hour) => (
+                <option key={hour} value={hour} className="bg-slate-900">{hour}</option>
+              ))}
+            </select>
+            <select
+              name="demo_minute"
+              value={form.demo_minute}
+              onChange={handleChange}
+              required
+              aria-label="Minute"
+              className="w-full px-3 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500/50 focus:bg-white/8 transition-all appearance-none cursor-pointer"
+              style={{ colorScheme: 'dark' }}
+            >
+              <option value="" disabled className="bg-slate-900">Min</option>
+              {minutes.map((minute) => (
+                <option key={minute} value={minute} className="bg-slate-900">{minute}</option>
+              ))}
+            </select>
+            <div className="flex rounded-xl border border-white/10 overflow-hidden" role="group" aria-label="AM or PM">
+              {(['AM', 'PM'] as const).map((period) => (
+                <button
+                  key={period}
+                  type="button"
+                  onClick={() => setForm((prev) => ({ ...prev, demo_period: period }))}
+                  className={`!min-w-0 !px-3 !py-3 text-xs font-semibold transition-colors ${
+                    form.demo_period === period
+                      ? '!bg-orange-500 !text-white'
+                      : '!bg-white/5 !text-slate-300 hover:!bg-white/10'
+                  }`}
+                  aria-pressed={form.demo_period === period}
+                >
+                  {period}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -226,6 +272,23 @@ export default function DemoForm() {
           className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-orange-500/50 focus:bg-white/8 transition-all resize-none"
         />
       </div>
+
+      {slotSelected && (
+        <div className="flex items-center gap-4 rounded-2xl border border-orange-500/25 bg-orange-500/10 px-4 py-3.5">
+          <img
+            src={DEMO_HOST.image}
+            alt=""
+            className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-orange-400/40"
+          />
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-orange-300">
+              Demo assigned with
+            </p>
+            <p className="truncate text-base font-semibold text-white">{DEMO_HOST.name}</p>
+            <p className="text-xs text-slate-400">{DEMO_HOST.role}</p>
+          </div>
+        </div>
+      )}
 
       {error && (
         <div className="px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-400 text-sm">

@@ -13,6 +13,7 @@ const pipeline = [
   'Lead Capture',
   'CRM / Sales',
   'Site Survey',
+  'Solar Design',
   'Proposal & E-sign',
   'Project Setup',
   'Installation',

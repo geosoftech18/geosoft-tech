@@ -12,9 +12,8 @@ type DemoRequest = {
   full_name?: string;
   email?: string;
   phone?: string;
-  company_name?: string;
-  company_type?: string;
-  team_size?: string;
+  demo_date?: string;
+  demo_time?: string;
   message?: string;
 };
 
@@ -31,20 +30,50 @@ function clean(value: unknown) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+function formatDemoDate(isoDate: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (!match) return isoDate;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  if (Number.isNaN(date.getTime())) return isoDate;
+  return date.toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+}
+
+function formatDemoTime(value: string) {
+  const match = /^(\d{2}):(\d{2})$/.exec(value);
+  if (!match) return value;
+  const hours = Number(match[1]);
+  const minutes = match[2];
+  if (hours > 23) return value;
+  const period = hours >= 12 ? 'PM' : 'AM';
+  const hour12 = hours % 12 || 12;
+  return `${hour12}:${minutes} ${period}`;
+}
+
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as DemoRequest;
     const fullName = clean(body.full_name);
     const email = clean(body.email).toLowerCase();
     const phone = clean(body.phone);
-    const companyName = clean(body.company_name);
-    const companyType = clean(body.company_type);
-    const teamSize = clean(body.team_size) || 'Not specified';
+    const demoDate = clean(body.demo_date);
+    const demoTime = clean(body.demo_time);
     const message = clean(body.message) || 'No message provided';
 
-    if (!fullName || !email || !phone || !companyName || !companyType) {
+    if (!fullName || !email || !phone || !demoDate || !demoTime) {
       return NextResponse.json(
         { success: false, message: 'Please complete all required fields.' },
+        { status: 400 }
+      );
+    }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(demoDate) || !/^\d{2}:\d{2}$/.test(demoTime)) {
+      return NextResponse.json(
+        { success: false, message: 'Please choose a valid demo date and time.' },
         { status: 400 }
       );
     }
@@ -71,9 +100,8 @@ export async function POST(req: Request) {
       fullName: escapeHtml(fullName),
       email: escapeHtml(email),
       phone: escapeHtml(phone),
-      companyName: escapeHtml(companyName),
-      companyType: escapeHtml(companyType),
-      teamSize: escapeHtml(teamSize),
+      demoDate: escapeHtml(formatDemoDate(demoDate)),
+      demoTime: escapeHtml(formatDemoTime(demoTime)),
       message: escapeHtml(message).replaceAll('\n', '<br>'),
     };
 
@@ -88,9 +116,8 @@ export async function POST(req: Request) {
             <tr><td style="padding:8px 0;font-weight:bold">Name</td><td>${safe.fullName}</td></tr>
             <tr><td style="padding:8px 0;font-weight:bold">Email</td><td><a href="mailto:${safe.email}">${safe.email}</a></td></tr>
             <tr><td style="padding:8px 0;font-weight:bold">Phone</td><td>${safe.phone}</td></tr>
-            <tr><td style="padding:8px 0;font-weight:bold">Company</td><td>${safe.companyName}</td></tr>
-            <tr><td style="padding:8px 0;font-weight:bold">Company type</td><td>${safe.companyType}</td></tr>
-            <tr><td style="padding:8px 0;font-weight:bold">Team size</td><td>${safe.teamSize}</td></tr>
+            <tr><td style="padding:8px 0;font-weight:bold">Preferred date</td><td>${safe.demoDate}</td></tr>
+            <tr><td style="padding:8px 0;font-weight:bold">Preferred time</td><td>${safe.demoTime}</td></tr>
           </table>
           <h3 style="margin:24px 0 8px;color:#c2410c">Message</h3>
           <div style="padding:16px;background:#fff7ed;border-left:4px solid #f97316;border-radius:6px">${safe.message}</div>
@@ -107,8 +134,12 @@ export async function POST(req: Request) {
           <h2 style="color:#c2410c">Hello ${safe.fullName},</h2>
           <p style="font-size:16px;line-height:1.7">
             Thank you for requesting a personalised Solar Management demo from GEO Softech.
-            We have received your details and our team will contact you within 24 hours.
+            We have received your preferred slot and our team will contact you within 24 hours to confirm it.
           </p>
+          <div style="margin:24px 0;padding:18px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px">
+            <strong>Requested demo slot</strong>
+            <p style="margin:8px 0 0;line-height:1.7">${safe.demoDate} at ${safe.demoTime}</p>
+          </div>
           <div style="margin:24px 0;padding:18px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px">
             <strong>What to expect:</strong>
             <ul style="line-height:1.8;margin-bottom:0">
@@ -139,7 +170,7 @@ export async function POST(req: Request) {
             },
             To: [{ Email: teamEmail, Name: 'GEO Softech Team' }],
             ReplyTo: { Email: email, Name: fullName },
-            Subject: `Solar Management demo request: ${fullName} — ${companyName}`,
+            Subject: `Solar Management demo request: ${fullName} — ${formatDemoDate(demoDate)} ${formatDemoTime(demoTime)}`,
             HTMLPart: teamEmailHtml,
           },
           {
