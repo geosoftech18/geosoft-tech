@@ -1,15 +1,9 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Award, Users, Clock, Monitor, RotateCcw, User, Lightbulb, Timer, X, MessageCircle, CheckCircle } from "lucide-react"
 import { trackGoogleAdsConversion } from "@/lib/utils/googleAdsConversion"
-
-declare global {
-  interface Window {
-    grecaptcha: any
-  }
-}
 
 export default function ContactFormSection() {
   const [formData, setFormData] = useState({
@@ -18,65 +12,9 @@ export default function ContactFormSection() {
     phone: "",
     projectType: "",
   })
-  const recaptchaRef = useRef<HTMLDivElement>(null)
-  const [recaptchaLoaded, setRecaptchaLoaded] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
   const [showWhatsAppPopup, setShowWhatsAppPopup] = useState(false)
-  // reCAPTCHA v2 (checkbox) site key
-  const SITE_KEY = '6LfL3wcsAAAAACmBhhqPtyY4e6jrgoNn9xtmfUVO'
-
-  useEffect(() => {
-    // Check if script already exists
-    const existingScript = document.querySelector('script[src*="recaptcha"]')
-    if (existingScript && window.grecaptcha && recaptchaRef.current) {
-      window.grecaptcha.ready(() => {
-        try {
-          window.grecaptcha.render(recaptchaRef.current, {
-            sitekey: SITE_KEY,
-            theme: 'light',
-            size: 'normal',
-          })
-          setRecaptchaLoaded(true)
-        } catch (error) {
-          console.error('reCAPTCHA render error:', error)
-        }
-      })
-      return
-    }
-
-    // Load Google reCAPTCHA v2 script
-    const script = document.createElement('script')
-    script.src = 'https://www.google.com/recaptcha/api.js?render=explicit'
-    script.async = true
-    script.defer = true
-    
-    script.onload = () => {
-      if (window.grecaptcha && recaptchaRef.current) {
-        window.grecaptcha.ready(() => {
-          try {
-            window.grecaptcha.render(recaptchaRef.current, {
-              sitekey: SITE_KEY,
-              theme: 'light',
-              size: 'normal',
-            })
-            setRecaptchaLoaded(true)
-          } catch (error) {
-            console.error('reCAPTCHA render error:', error)
-          }
-        })
-      }
-    }
-    
-    document.body.appendChild(script)
-
-    return () => {
-      // Cleanup
-      if (document.body.contains(script)) {
-        document.body.removeChild(script)
-      }
-    }
-  }, [])
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
@@ -88,26 +26,6 @@ export default function ContactFormSection() {
     // Validate required fields
     if (!formData.name || !formData.email || !formData.phone || !formData.projectType) {
       alert('Please fill in all required fields')
-      return
-    }
-
-    // Check if reCAPTCHA is completed
-    if (!recaptchaLoaded || !window.grecaptcha) {
-      alert('Please complete the reCAPTCHA verification')
-      return
-    }
-
-    // Get reCAPTCHA response token
-    let recaptchaToken = ''
-    try {
-      recaptchaToken = window.grecaptcha.getResponse()
-      if (!recaptchaToken) {
-        alert('Please complete the reCAPTCHA verification')
-        return
-      }
-    } catch (error) {
-      console.error('reCAPTCHA error:', error)
-      alert('reCAPTCHA verification failed. Please try again.')
       return
     }
 
@@ -179,10 +97,6 @@ Thank you!`
         phone: "",
         projectType: "",
       })
-      // Reset reCAPTCHA
-      if (window.grecaptcha && recaptchaRef.current) {
-        window.grecaptcha.reset()
-      }
       setSubmitStatus('idle')
     }, 500)
   }
@@ -197,10 +111,6 @@ Thank you!`
         phone: "",
         projectType: "",
       })
-      // Reset reCAPTCHA
-      if (window.grecaptcha && recaptchaRef.current) {
-        window.grecaptcha.reset()
-      }
       setSubmitStatus('idle')
     }, 300)
   }
@@ -439,12 +349,6 @@ Thank you!`
                     </svg>
                   </div>
                 </div>
-              </div>
-
-              {/* reCAPTCHA v2 section */}
-              <div className="bg-gray-50 p-3 sm:p-4 rounded-lg border">
-                <div ref={recaptchaRef} id="recaptcha-container" className="flex justify-center md:justify-start mb-2"></div>
-                <p className="text-xs text-gray-500 mt-2">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Terms of Service</a> apply.</p>
               </div>
 
               {/* Status Messages */}
