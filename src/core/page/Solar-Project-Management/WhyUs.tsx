@@ -7,25 +7,29 @@ const benefits = [
   {
     icon: Zap,
     title: 'Lead-to-Commissioning in One Platform',
-    description: 'Replace spreadsheet handoffs with one connected flow from lead capture to final QC and invoicing.',
+    description:
+      'Replace spreadsheet handoffs with one connected flow from lead capture through design, procurement, installation, RMS and invoicing.',
     color: '#f59e0b',
   },
   {
     icon: Shield,
     title: 'Role-Based Team Workspaces',
-    description: 'Sales, survey, proposal, project, installation and QC teams each get focused portals for their own tasks.',
+    description:
+      'Sales, survey, proposal, project, installation and QC teams each get focused portals — with tickets, replies and file attachments for concerns.',
     color: '#10b981',
   },
   {
     icon: Star,
     title: 'Built for Solar Operations',
-    description: 'Designed around solar EPC handoffs, field surveys, proposal approvals, material planning and quality control.',
+    description:
+      '2D/3D design, inventory, RFQ/PO procurement, PM Surya Ghar sync, remote monitoring and bilingual admin help — built for EPC reality.',
     color: '#38bdf8',
   },
   {
     icon: Check,
     title: 'Materials, Finance and Documents Stay Linked',
-    description: 'Proposal items flow into project planning while invoices, client files and project documents remain attached to the same record.',
+    description:
+      'Stock shortfalls raise buy requests; invoices, quotation versions, KYC and certificates stay on one customer and project record.',
     color: '#f97316',
   },
 ];

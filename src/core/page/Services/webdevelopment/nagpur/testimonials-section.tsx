@@ -2,89 +2,68 @@
 
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
+import Link from "next/link"
+import { ChevronLeft, ChevronRight, ExternalLink, Star } from "lucide-react"
 
-import { ChevronLeft, ChevronRight, Play, Star } from "lucide-react"
+type CityTestimonial = {
+  id: number
+  name: string
+  company: string
+  role: string
+  text: string
+  avatar: string
+  rating: number
+  /** Direct Google / Clutch review URL when available */
+  reviewUrl?: string
+  reviewSource?: string
+}
 
-const testimonials = [
+/** City-page testimonials only — genuine client reviews (not LinkedIn post comments). */
+const testimonials: CityTestimonial[] = [
   {
     id: 1,
-    name: "Sanjay Kathuria",
-    company: "CFA",
-    role: " Founder & Chief Mentor",
-    text: "Creating a standout website can significantly boost business visibility; Geo Softech seems well equipped for that.",
-    avatar: "/services/Sanjay Kathuria, CFA.png",
+    name: "Mukesh Bansal",
+    company: "Finsurily",
+    role: "Founder & Owner",
+    text: "Highly satisfied with Geo Softech’s services. Amar’s professionalism and pragmatism were commendable. Delivered beyond expectations, adding extra features within my tight budget. Highly recommended for future projects.",
+    avatar: "/home/testimonial/testimonial-1.jpeg",
     rating: 5,
-    hasVideo: true,
   },
   {
     id: 2,
-    name: "BK Dadhich",
-    company: " Conscious Foundation",
-    role: "Self-employed",
-    text: "Totally agree! Crisp, clear,and impactful — exactly the kind of content businesses need more of.",
-    avatar: "/services/BK Dadhich.png",
+    name: "Ramswaroop Choudhary",
+    company: "Vrazacademy",
+    role: "Founder & Owner",
+    text: "Geo Softech has been working with us for 4–5 months. They have a great team of professionals, always ready to help and solve problems instantly. Amar sir has helped us a lot with innovative ideas and his skills. The whole team is very supportive.",
+    avatar: "/home/testimonial/testimonial-2.jpeg",
     rating: 5,
-    hasVideo: false,
   },
   {
     id: 3,
-    name: "Saumya Dudeja",
-    company: "InfluencerConnect",
-    role: "Founder",
-    text: "Nice share! Simple, clear, and straight to the point — exactly how good business communication should be. This is the kind of content that earns trust an shows your team’s expertise. Keep up the good work!",
-    avatar: "/services/Saumya Dudeja.png",
+    name: "Smratti Sharrma",
+    company: "Numerobiz",
+    role: "Founder & Owner",
+    text: "Geo Softech did a marvelous job designing my astrology website. They took the time to understand my concerns and crafted the site according to my needs. Amar and his team excel in communication and design. Highly recommended.",
+    avatar: "/home/testimonial/testimonial-3.jpeg",
     rating: 5,
-    hasVideo: false,
   },
   {
     id: 4,
-    name: "Devvarth Chavriya",
-    company: "Binplus Technologies",
-    role: " Founder and Director ",
-    text:  "Truly inspiring — simple yet impactful. Great to see such  meaningful work being shared.",
-    avatar: "/services/Devvarth Chavriya.png",
+    name: "Om Sharma",
+    company: "ikauda",
+    role: "CEO",
+    text: "They are good at their job and latest technologies. They developed a very good site for my friend who is in the USA — very prompt on timeline and responsive.",
+    avatar: "/home/testimonial/testimonial-4.jpeg",
     rating: 5,
-    hasVideo: false,
   },
   {
     id: 5,
-    name: "Neeraj Arora",
-    company: "",
-    role: "  Business Administrator ",
-    text:  "Very interesting! Shows a solid understanding of what modern businesses need in a web development partner.",
-    avatar: "/services/Neeraj Arora.png",
-    rating: 5,
-    hasVideo: false,
-  },
-  {
-    id: 6,
-    name: "Swapnil Mishra",
-    company: "Nipundta",
-    role: " Chief Executive Officer",
-    text:  "Great initiative by Amar Korde👏 — clear, professional, and focused on real business value. Wishing you continued success!",
-    avatar: "/services/Swapnil Mishra.png",
-    rating: 5,
-    hasVideo: false,
-  },
-  {
-    id: 7,
-    name: "Gopal Tarpe",
-    company: "",
-    role: "Technical Manager",
-    text:  "Great start, sir! Really impressive approach and clear presentation. Looking forward to seeing more amazing work from you. Keep it up!",
-    avatar: "/services/Gopal Tarpe.png",
-    rating: 5,
-    hasVideo: false,
-  },
-  {
-    id: 8,
     name: "Indira Priyadarshini",
     company: "Icreativehub",
-    role: "self-employed",
-    text:  'Geo Softech nails custom websites with responsive design and SEO expertise—built to boost your visibility!" GEO Softech',
+    role: "Founder",
+    text: "Geo Softech nails custom websites with responsive design and SEO expertise — built to boost your visibility!",
     avatar: "/services/Indira Priyadarshini Dash.png",
     rating: 5,
-    hasVideo: false,
   },
 ]
 
@@ -171,7 +150,7 @@ export default function TestimonialsSection() {
             </span>
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4">
-            Don't just take our word for it. Here's what industry leaders say about working with us.
+            Real feedback from clients who worked with GEO Softech on website design and development.
           </p>
         </motion.div>
 
@@ -196,13 +175,6 @@ export default function TestimonialsSection() {
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                 >
                   <div className="bg-[#00bf62]/10 rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-4 sm:p-6 lg:p-8 h-full relative group hover:-translate-y-1 sm:hover:-translate-y-2">
-                    {/* Video Play Button Overlay */}
-                    {testimonial.hasVideo && (
-                      <div className="absolute top-2 sm:top-4 right-2 sm:right-4 bg-[#00bf62] text-white p-1.5 sm:p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer">
-                        <Play className="w-3 h-3 sm:w-4 sm:h-4" />
-                      </div>
-                    )}
-
                     {/* Rating Stars */}
                     <div className="flex mb-3 sm:mb-4">
                       {[...Array(testimonial.rating)].map((_, i) => (
@@ -217,13 +189,27 @@ export default function TestimonialsSection() {
                     <div className="flex items-center">
                       <img
                         src={testimonial.avatar || "/services/webdevelopment/placeholder.svg"}
-                        alt={testimonial.name}
+                        alt={`${testimonial.name}, ${testimonial.company}`}
                         className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-full object-cover mr-3 sm:mr-4 border-2 border-gray-200"
+                        loading="lazy"
+                        width={64}
+                        height={64}
                       />
                       <div className="min-w-0 flex-1">
-                        <h4 className="font-bold text-gray-900 text-sm sm:text-base lg:text-lg truncate">{testimonial.name}</h4>
+                        <h3 className="font-bold text-gray-900 text-sm sm:text-base lg:text-lg truncate">{testimonial.name}</h3>
                         <p className="text-gray-600 text-xs sm:text-sm truncate">{testimonial.role}</p>
                         <p className="text-[#00bf62] font-medium text-xs sm:text-sm truncate">{testimonial.company}</p>
+                        {testimonial.reviewUrl ? (
+                          <Link
+                            href={testimonial.reviewUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-gray-500 underline underline-offset-2 hover:text-[#00bf62]"
+                          >
+                            {testimonial.reviewSource || "View review"}
+                            <ExternalLink className="h-3 w-3" />
+                          </Link>
+                        ) : null}
                       </div>
                     </div>
                   </div>
@@ -314,8 +300,11 @@ export default function TestimonialsSection() {
                 >
                   <img
                     src={client.logo || "/services/webdevelopment/placeholder.svg"}
-                    alt={client.name}
+                    alt={`${client.name} logo`}
                     className="h-8 sm:h-10 lg:h-16 w-auto object-contain"
+                    loading="lazy"
+                    width={128}
+                    height={64}
                   />
                 </div>
               ))}

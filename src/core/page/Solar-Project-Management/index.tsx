@@ -1,6 +1,7 @@
 'use client';
 
 import Hero from '@/core/page/Solar-Project-Management/Hero';
+import ModuleIconShowcase from '@/core/page/Solar-Project-Management/ModuleIconShowcase';
 import Features from '@/core/page/Solar-Project-Management/Features';
 import PlatformModules from '@/core/page/Solar-Project-Management/PlatformModules';
 import ModulePreview from '@/core/page/Solar-Project-Management/ModulePreview';
@@ -16,7 +17,8 @@ export default function Home() {
     <main className="min-h-screen bg-[#0f172a]">
      
       <Hero />
-      {/* <Features /> */}
+      <ModuleIconShowcase />
+      <Features />
       <PlatformModules />
       <ModulePreview />
       <Solutions />
@@ -44,7 +46,7 @@ export default function Home() {
                 <span className="text-gradient-solar">Solar Operations in One System?</span>
               </h2>
               <p className="text-lg text-slate-400 leading-relaxed mb-8">
-                Connect lead capture, CRM, surveys, proposals, installation, QC, documents and finance in one platform built for solar teams in the field and the office.
+                Connect lead capture, CRM, surveys, 2D/3D design, proposals, inventory, procurement, installation, RMS, PM Surya Ghar, documents and finance in one platform built for solar teams in the field and the office.
               </p>
 
               {/* What you get */}
@@ -53,7 +55,7 @@ export default function Home() {
                   'Personalised 45-minute live demo',
                   'Live walkthrough of admin console and role portals',
                   'Lead to commissioning workflow review',
-                  'Modules for proposals, inventory, QC and finance',
+                  'Design, inventory, procurement, RMS and Surya Ghar modules',
                   'Discussion around your current team handoffs',
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3">

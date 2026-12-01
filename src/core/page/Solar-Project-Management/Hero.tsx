@@ -4,7 +4,7 @@ import { ChevronRight, Play, ArrowDown } from 'lucide-react';
 
 const stats = [
   { value: '6', label: 'Role-Based Portals' },
-  { value: '16', label: 'Core Modules' },
+  { value: '18', label: 'Core Modules' },
   { value: '100%', label: 'Stage Visibility' },
   { value: '1', label: 'Unified Platform' },
 ];
@@ -15,9 +15,9 @@ const pipeline = [
   'Site Survey',
   'Solar Design',
   'Proposal & E-sign',
-  'Project Setup',
+  'Procurement',
   'Installation',
-  'QC Approval',
+  'RMS & QC',
 ];
 
 export default function Hero() {
@@ -53,8 +53,8 @@ export default function Hero() {
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-400 max-w-2xl leading-relaxed mb-10 animate-slide-up" style={{ animationDelay: '0.15s' }}>
-            One system for office admins and field teams, connecting lead capture, proposals,
-            projects, installation, quality checks, documents, and finance in a single tracked workflow.
+            One system for office admins and field teams — lead capture, 2D/3D solar design, proposals,
+            inventory, procurement, installation, RMS, PM Surya Ghar, documents and finance in a single tracked workflow.
           </p>
 
           {/* CTAs */}

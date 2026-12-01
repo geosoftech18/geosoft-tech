@@ -53,8 +53,8 @@ const solutions: Solution[] = [
     icon: Zap,
     title: 'Proposal & Design Teams',
     description:
-      'Turn survey data into commercial proposals faster with ROI, savings, EMI, subsidy and PDF approval workflows.',
-    highlights: ['ROI calculations', 'PDF quotation flow', 'Proposal approval tracking'],
+      'Turn survey data into 2D/3D roof designs and commercial proposals faster with ROI, savings, EMI, subsidy and PDF approval workflows.',
+    highlights: ['2D/3D solar design', 'ROI calculations', 'PDF quotation flow'],
     color: '#f59e0b',
     bg: 'rgba(245,158,11,0.08)',
     border: 'rgba(245,158,11,0.2)',
@@ -73,8 +73,8 @@ const solutions: Solution[] = [
     icon: Network,
     title: 'Project & Operations Heads',
     description:
-      'Coordinate materials, milestones, documents and execution timelines with an admin view across every active project.',
-    highlights: ['Material planning', 'Milestone tracking', 'Project-first documents'],
+      'Coordinate materials, procurement shortfalls, RFQ/PO, documents, RMS and execution timelines with an admin view across every active project.',
+    highlights: ['Procurement & stock', 'Milestone tracking', 'RMS & documents'],
     color: '#8b5cf6',
     bg: 'rgba(139,92,246,0.08)',
     border: 'rgba(139,92,246,0.2)',
@@ -83,8 +83,8 @@ const solutions: Solution[] = [
     icon: Home,
     title: 'QC & Finance Teams',
     description:
-      'Close the loop with technical inspections, punch lists, invoices, payment tracking and document records attached to the same job.',
-    highlights: ['QC approval flow', 'Invoice visibility', 'Compliance documents'],
+      'Close the loop with QC inspections, customer payment status, every quotation version, invoices and KYC/certificate documents on the same job.',
+    highlights: ['QC approval flow', 'Customer record', 'KYC & certificates'],
     color: '#ec4899',
     bg: 'rgba(236,72,153,0.08)',
     border: 'rgba(236,72,153,0.2)',

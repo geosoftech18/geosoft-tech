@@ -135,65 +135,78 @@ export function ProcessSection() {
             })}
           </div>
 
-          {/* Active step detail */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeStep}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.35 }}
-            >
-              <Card className="overflow-hidden border-2 border-[#00bf62]/20 bg-white shadow-xl">
-                <div className="h-1.5 bg-gradient-to-r from-[#00bf62] via-emerald-400 to-[#00bf62]" />
-                <CardContent className="p-6 sm:p-8 md:p-10">
-                  <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#00bf62]/10">
-                        <ActiveIcon className="h-8 w-8 text-[#00bf62]" />
+          {/* Active step detail + all step copy kept in HTML for crawlers */}
+          <div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeStep}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.35 }}
+              >
+                <Card className="overflow-hidden border-2 border-[#00bf62]/20 bg-white shadow-xl">
+                  <div className="h-1.5 bg-gradient-to-r from-[#00bf62] via-emerald-400 to-[#00bf62]" />
+                  <CardContent className="p-6 sm:p-8 md:p-10">
+                    <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                      <div className="flex items-center gap-4">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#00bf62]/10">
+                          <ActiveIcon className="h-8 w-8 text-[#00bf62]" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-bold uppercase tracking-wider text-[#00bf62]">
+                            Step {steps[activeStep].step}
+                          </p>
+                          <h3 className="text-2xl font-bold text-foreground sm:text-3xl">
+                            {steps[activeStep].title}
+                          </h3>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-sm font-bold uppercase tracking-wider text-[#00bf62]">
-                          Step {steps[activeStep].step}
-                        </p>
-                        <h3 className="text-2xl font-bold text-foreground sm:text-3xl">
-                          {steps[activeStep].title}
-                        </h3>
-                      </div>
+                      <span className="rounded-full bg-muted px-4 py-1 text-sm font-medium text-muted-foreground">
+                        {activeStep + 1} / {steps.length}
+                      </span>
                     </div>
-                    <span className="rounded-full bg-muted px-4 py-1 text-sm font-medium text-muted-foreground">
-                      {activeStep + 1} / {steps.length}
-                    </span>
-                  </div>
 
-                  <p className="mb-8 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                    {steps[activeStep].description}
-                  </p>
+                    <p className="mb-8 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                      {steps[activeStep].description}
+                    </p>
 
-                  <div className="flex flex-wrap gap-3">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="border-[#00bf62]/30 bg-transparent hover:bg-[#00bf62]/10"
-                      disabled={activeStep === 0}
-                      onClick={() => setActiveStep((prev) => Math.max(0, prev - 1))}
-                    >
-                      Previous
-                    </Button>
-                    <Button
-                      type="button"
-                      className="bg-[#00bf62] hover:bg-[#00bf62]/90 text-white"
-                      disabled={activeStep === steps.length - 1}
-                      onClick={() => setActiveStep((prev) => Math.min(steps.length - 1, prev + 1))}
-                    >
-                      Next step
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          </AnimatePresence>
+                    <div className="flex flex-wrap gap-3">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="border-[#00bf62]/30 bg-transparent hover:bg-[#00bf62]/10"
+                        disabled={activeStep === 0}
+                        onClick={() => setActiveStep((prev) => Math.max(0, prev - 1))}
+                      >
+                        Previous
+                      </Button>
+                      <Button
+                        type="button"
+                        className="bg-[#00bf62] hover:bg-[#00bf62]/90 text-white"
+                        disabled={activeStep === steps.length - 1}
+                        onClick={() => setActiveStep((prev) => Math.min(steps.length - 1, prev + 1))}
+                      >
+                        Next step
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </AnimatePresence>
+
+            <ol className="sr-only">
+              {steps.map((item) => (
+                <li key={item.step}>
+                  <h3>
+                    Step {item.step}: {item.title}
+                  </h3>
+                  <p>{item.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
 
         {/* Progress bar */}

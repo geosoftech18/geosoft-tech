@@ -71,9 +71,7 @@ export default function ServiceLocationInterlinks({ currentCity }: Props) {
     ? CITY_LINKS.find((c) => c.slug === currentCity)
     : undefined;
 
-  const heading = current
-    ? `Web Development Services Across India`
-    : `Website Designing Services in Major Cities`;
+  const heading = 'Cities we serve';
 
   const intro = current
     ? `Looking beyond ${current.city}? Explore our full ${MAIN_SERVICE.label.toLowerCase()} or browse website designing services in other cities we serve.`

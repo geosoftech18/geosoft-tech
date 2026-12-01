@@ -46,8 +46,8 @@ const values = [
   },
   {
     icon: Users,
-    title: "Local Expertise",
-    description: "We understand Nagpur's business market — its industries, its customers, its competition. That local knowledge informs every project we take on. ",
+    title: "Market-Aware Delivery",
+    description: "We understand local industries, customers, and competition — and that context shapes every project we take on.",
   },
 ]
 
@@ -74,8 +74,8 @@ export function AboutSection() {
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-semibold text-foreground mb-4 text-balance">
           About GEO Softech      </h2>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
-            Founded in 2018, we are Mumbai's trusted web design and development partner, helping businesses establish a
-            strong digital presence.
+            Founded in 2018, we are Nagpur&apos;s trusted web design and development partner, helping businesses
+            establish a strong digital presence.
           </p>
         </div>
 
@@ -86,21 +86,22 @@ export function AboutSection() {
               <p>
               GEO Softech was built on a single conviction: that every business — whether a first-time startup or an established enterprise — deserves a website that actually works for them.               </p>
               <p>
-Since 2018, we have grown from a small team of passionate developers into a full-service web development agency trusted by 300+ businesses across Nagpur, Mumbai, and beyond. We combine sharp local market knowledge with the technical expertise to build sites that perform at a global standard.               </p>
+Since 2018, we have grown from a small team of passionate developers into a full-service web development agency trusted by 300+ businesses across Nagpur and beyond. We combine sharp local market knowledge with the technical expertise to build sites that perform at a global standard.
+              </p>
               <p>
               We don't just write code. We build digital infrastructure that helps businesses generate leads, build credibility, and grow consistently.               </p>
               <p>
-                Beyond Nagpur, we also offer{" "}
+                We also deliver{" "}
                 <Link href="/services/webdevelopment" className="font-medium text-[#00bf62] underline underline-offset-2 hover:text-[#00994e]">
                   web development services
                 </Link>
-                {" "}nationwide, including{" "}
-                <Link href="/services/webdevelopment/jaipur-development" className="font-medium text-[#00bf62] underline underline-offset-2 hover:text-[#00994e]">
-                  web development company in Jaipur
+                {" "}nationwide, plus dedicated{" "}
+                <Link href="/services/webdevelopment/services/corporate" className="font-medium text-[#00bf62] underline underline-offset-2 hover:text-[#00994e]">
+                  corporate website design in Nagpur
                 </Link>
-                {" "}and{" "}
-                <Link href="/services/webdevelopment/surat-development" className="font-medium text-[#00bf62] underline underline-offset-2 hover:text-[#00994e]">
-                  website designing company in Surat
+                {" "}and live{" "}
+                <Link href="#case-studies" className="font-medium text-[#00bf62] underline underline-offset-2 hover:text-[#00994e]">
+                  Nagpur client case studies
                 </Link>
                 .
               </p>
@@ -109,7 +110,7 @@ Since 2018, we have grown from a small team of passionate developers into a full
             <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-[#00bf62]" />
-                <span className="text-xs sm:text-sm font-medium">Mumbai, Maharashtra</span>
+                <span className="text-xs sm:text-sm font-medium">Nagpur, Maharashtra</span>
               </div>
               <Badge variant="secondary" className="text-xs !bg-yellow-700 text-white">Est. 2018</Badge>
             </div>
@@ -117,9 +118,12 @@ Since 2018, we have grown from a small team of passionate developers into a full
 
           <div>
             <img
-              src="/services/webdevelopment/modern-office-space-in-mumbai-with-developers-work.jpg"
-              alt="GEO Softech office"
+              src="/services/webdevelopment/nagpur-office-team.jpg"
+              alt="GEO Softech Nagpur team collaborating on website design projects"
               className="w-full h-60 sm:h-80 object-cover rounded-lg shadow-lg"
+              loading="lazy"
+              width={800}
+              height={480}
             />
           </div>
         </div>

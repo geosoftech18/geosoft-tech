@@ -1,11 +1,26 @@
+'use client';
+
 import React from 'react';
 import { FaInstagram, FaMapPin, FaPhone, FaRegEnvelope,FaLinkedinIn,FaFacebook} from 'react-icons/fa6';
 import { FaTwitter } from 'react-icons/fa6';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
 type Props = {};
 
 const Footer = (props: Props) => {
+  const pathname = usePathname();
+  const isNagpurPage = pathname?.includes('/services/webdevelopment/development-in-nagpur');
+
+  const companyBlurb = isNagpurPage
+    ? "Nagpur's trusted website designing company, creating digital experiences that drive business growth since 2018."
+    : "Mumbai's leading website designing company, creating digital experiences that drive business growth since 2018.";
+
+  const companyAddress = isNagpurPage
+    ? '3 Floor, P.R. Sathe Marg, Near Devi Ahilya Mandir, Dhantoli, Nagpur-440012'
+    : 'Mumbai, Maharashtra, India';
+
   return (
     <div className="element-main h-full w-full">
       <div className="element-shape element-top overflow-hidden ">
@@ -70,13 +85,12 @@ const Footer = (props: Props) => {
             <h2 className="text-xl sm:text-2xl font-bold  mb-3 sm:mb-4">GEO Softech</h2>
             
             <p className=" mb-4 sm:mb-6 text-xs sm:text-sm">
-              Mumbai's leading website designing company, creating digital experiences that drive business growth since
-              2018.
+              {companyBlurb}
             </p>
             <div className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
-              <div className="flex items-center gap-2">
-                <FaMapPin className="h-3 w-3 sm:h-4 sm:w-4 text-primary" />
-                <span>Mumbai, Maharashtra, India</span>
+              <div className="flex items-start gap-2">
+                <FaMapPin className="h-3 w-3 sm:h-4 sm:w-4 text-primary mt-0.5 shrink-0" />
+                <span>{companyAddress}</span>
               </div>
               <div className="flex items-center gap-2">
                 <FaPhone className="h-3 w-3 sm:h-4 sm:w-4 text-primary" />
@@ -104,7 +118,7 @@ const Footer = (props: Props) => {
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="/services/webdevelopment/services/ecommerce" className="hover:text-primary transition-colors">
                   E-commerce Development
                 </a>
               </li>

@@ -9,6 +9,7 @@ import { services } from '@/data';
 import { Navigation } from 'swiper/modules';
 import 'swiper/css/navigation';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 const Services = () => {
   const router = useRouter();
@@ -84,6 +85,16 @@ const Services = () => {
             </SwiperSlide>
           ))}
         </Swiper>
+        <p className="mx-auto mt-10 max-w-3xl text-center text-sm text-neutral-500 md:text-base">
+          Local website projects across India — including our{' '}
+          <Link
+            href="/services/webdevelopment/development-in-nagpur"
+            className="font-medium text-[#00bf62] underline underline-offset-2 hover:text-[#00994e]"
+          >
+            website designing company in Nagpur
+          </Link>{' '}
+          page for central India businesses that need custom, SEO-ready sites.
+        </p>
       </div>
     </section>
   );

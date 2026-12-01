@@ -17,6 +17,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Monitor,
+  Box,
+  Contact,
+  Ticket,
+  SunMedium,
+  Languages,
+  ShoppingCart,
 } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
@@ -62,6 +68,15 @@ const modules: Module[] = [
     bgColor: 'rgba(16,185,129,0.08)',
   },
   {
+    icon: Box,
+    title: 'Solar Design',
+    description:
+      'Create 2D and 3D roof designs from survey and project data. Align panels to the home direction, then fine-tune placement with drag or arrow keys.',
+    iconColor: '#a78bfa',
+    borderColor: 'rgba(167,139,250,0.2)',
+    bgColor: 'rgba(167,139,250,0.08)',
+  },
+  {
     icon: FileText,
     title: 'Proposals & E-sign',
     description:
@@ -80,22 +95,67 @@ const modules: Module[] = [
     bgColor: 'rgba(244,63,94,0.08)',
   },
   {
+    icon: Package,
+    title: 'Inventory & Kits',
+    description:
+      'Product master, kits, brands, warehouses, stock in/out and low-stock alerts. Manage cable, structure and bulk items as purchase orders are received.',
+    iconColor: '#f59e0b',
+    borderColor: 'rgba(245,158,11,0.2)',
+    bgColor: 'rgba(245,158,11,0.08)',
+  },
+  {
+    icon: ShoppingCart,
+    title: 'Procurement',
+    description:
+      'Per-project required quantity vs warehouse stock and shortfall. Accordion project list with search, buy requests, RFQ, material approval and purchase orders. Vendor forms with categories, companies, product profiles and history.',
+    iconColor: '#ea580c',
+    borderColor: 'rgba(234,88,12,0.2)',
+    bgColor: 'rgba(234,88,12,0.08)',
+  },
+  {
+    icon: Contact,
+    title: 'Customer Record',
+    description:
+      'One customer page with project status, payment status, every quotation version and every invoice — full commercial history in a single view.',
+    iconColor: '#06b6d4',
+    borderColor: 'rgba(6,182,212,0.2)',
+    bgColor: 'rgba(6,182,212,0.08)',
+  },
+  {
+    icon: Ticket,
+    title: 'Teams & Concerns',
+    description:
+      'Teams and members by department, assigned on the lead. Raise tickets to admin with replies and file attachments for faster issue resolution.',
+    iconColor: '#e11d48',
+    borderColor: 'rgba(225,29,72,0.2)',
+    bgColor: 'rgba(225,29,72,0.08)',
+  },
+  {
     icon: Monitor,
     title: 'RMS',
     description:
-      'Remote Monitoring System for solar installations, tracking daily progress, and monitoring performance.',
+      'Remote monitoring for plants, devices, live data and alarms, with a simulator adapter for testing and demos before go-live.',
     iconColor: '#8b5cf6',
     borderColor: 'rgba(139,92,246,0.2)',
     bgColor: 'rgba(139,92,246,0.08)',
   },
   {
-    icon: Package,
-    title: 'Inventory & Kits',
+    icon: FolderOpen,
+    title: 'Document Vault',
     description:
-      'Manage products, brands, kits, warehouses, serial numbers and stock movements, with low-stock visibility for planning and allotment.',
-    iconColor: '#f59e0b',
-    borderColor: 'rgba(245,158,11,0.2)',
-    bgColor: 'rgba(245,158,11,0.08)',
+      'Document library for KYC, agreements, reports and certificates — project-first files ready for teams, loans and compliance.',
+    iconColor: '#6366f1',
+    borderColor: 'rgba(99,102,241,0.2)',
+    bgColor: 'rgba(99,102,241,0.08)',
+  },
+  {
+    icon: SunMedium,
+    title: 'PM Surya Ghar',
+    description:
+      'PM Surya Ghar applications linked to each project, with portal sync and document upload that pauses for OTP or captcha when required.',
+    iconColor: '#fbbf24',
+    borderColor: 'rgba(251,191,36,0.2)',
+    bgColor: 'rgba(251,191,36,0.08)',
   },
   {
     icon: DollarSign,
@@ -107,15 +167,6 @@ const modules: Module[] = [
     bgColor: 'rgba(34,197,94,0.08)',
   },
   {
-    icon: FolderOpen,
-    title: 'Document Vault',
-    description:
-      'Store project-first client files, loan packs, proposal PDFs and invoice documents for secure access across teams.',
-    iconColor: '#6366f1',
-    borderColor: 'rgba(99,102,241,0.2)',
-    bgColor: 'rgba(99,102,241,0.08)',
-  },
-  {
     icon: Cpu,
     title: 'Role-Based Portals',
     description:
@@ -123,6 +174,15 @@ const modules: Module[] = [
     iconColor: '#fb923c',
     borderColor: 'rgba(251,146,60,0.2)',
     bgColor: 'rgba(251,146,60,0.08)',
+  },
+  {
+    icon: Languages,
+    title: 'Admin Help & Language',
+    description:
+      'Help guides for every module, plus an English / Hindi switch on admin screens. Names, amounts and saved records stay exactly as entered.',
+    iconColor: '#67e8f9',
+    borderColor: 'rgba(103,232,249,0.2)',
+    bgColor: 'rgba(103,232,249,0.08)',
   },
   {
     icon: BarChart3,
@@ -183,7 +243,7 @@ export default function PlatformModules() {
             <span className="text-gradient-solar">Complete Control.</span>
           </h2>
           <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Solar Management connects sales, surveys, proposals, projects, installation, quality checks, inventory, finance and documents in one operational backbone.
+            Solar Management connects sales, surveys, 2D/3D design, proposals, projects, inventory, procurement, RMS, PM Surya Ghar, documents, finance and team workflows in one operational backbone.
           </p>
         </div>
 

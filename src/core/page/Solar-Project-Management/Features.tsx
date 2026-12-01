@@ -17,23 +17,23 @@ const leadFeatures = [
 const workflowFeatures = [
   'Lead assignment for sales and survey teams',
   'Survey workflow with measurements, photos and checklist',
+  '2D/3D roof design with drag and arrow-key panel placement',
   'Proposal builder with ROI, savings, EMI and subsidy',
-  'PDF quotation generation with e-sign approval flow',
-  'Project creation from approved proposals',
-  'Installation scheduling with material planning',
-  'QC approval and rework loop for accountability',
-  'Document and finance records linked to each project',
+  'Inventory, kits, warehouses and low-stock alerts',
+  'Procurement: shortfall, buy request, RFQ, approval and PO',
+  'Customer page with project, payment, quotes and invoices',
+  'RMS monitoring, PM Surya Ghar sync and bilingual admin help',
 ];
 
 const pipelineSteps = [
   { step: '01', title: 'Lead Captured', desc: 'Website, ads, chatbot, dealer and referral leads enter one pipeline' },
   { step: '02', title: 'Sales Assigned', desc: 'Leads are routed to the right team member with reminders and notes' },
   { step: '03', title: 'Survey Requested', desc: 'A site survey is created and assigned to field engineers' },
-  { step: '04', title: 'Survey Submitted', desc: 'Measurements, shadow checks, photos and checklist are recorded' },
-  { step: '05', title: 'Proposal Prepared', desc: 'Quotation, ROI and commercial details are generated from survey data' },
-  { step: '06', title: 'Customer Approved', desc: 'PDF quotation is shared and signed off through the approval flow' },
-  { step: '07', title: 'Project Executed', desc: 'Project, materials and installation schedules move into execution' },
-  { step: '08', title: 'QC & Finance Closed', desc: 'Quality approval, documents and invoices stay attached to the same job' },
+  { step: '04', title: 'Design Ready', desc: '2D/3D roof design follows home direction, then panels are adjusted by drag or keys' },
+  { step: '05', title: 'Proposal Prepared', desc: 'Quotation, ROI and commercial details are generated from survey and design data' },
+  { step: '06', title: 'Procurement Cleared', desc: 'Required quantity vs stock raises buy requests, RFQ, approval and purchase orders' },
+  { step: '07', title: 'Project Executed', desc: 'Installation, materials and daily progress move into field execution' },
+  { step: '08', title: 'RMS, QC & Finance', desc: 'Monitoring, quality approval, documents and invoices stay on the same job' },
 ];
 
 export default function Features() {
@@ -95,7 +95,7 @@ export default function Features() {
               <div className="mt-6 pt-6 border-t border-white/8">
                 <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Journey Stages</p>
                 <div className="flex flex-wrap gap-2">
-                  {['Lead', 'CRM', 'Survey', 'Proposal', 'Project', 'Installation', 'QC'].map((s, i) => (
+                  {['Lead', 'Survey', 'Design', 'Proposal', 'Procurement', 'Install', 'RMS'].map((s, i) => (
                     <div key={s} className="flex items-center gap-1.5">
                       <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-white/8">{s}</span>
                       {i < 6 && <ArrowRight className="w-3 h-3 text-orange-500/40" />}

@@ -37,8 +37,8 @@ const previewModules: PreviewModule[] = [
     title: 'Admin Panel',
     tagline: 'Full control in one console',
     description:
-      'Oversee leads, teams, projects, inventory and finance from a single admin console with role permissions, reports and operational visibility.',
-    highlights: ['Central dashboard', 'Role permissions', 'Ops visibility'],
+      'Oversee leads, teams, projects, inventory, procurement, customer records, RMS and finance from one admin console — with help guides and English / Hindi language switch.',
+    highlights: ['Central dashboard', 'Help & language', 'Ops visibility'],
     youtubeUrl: 'https://youtu.be/XNFqkc4HHQI',
     accent: '#38bdf8',
     accentSoft: 'rgba(56,189,248,0.15)',
@@ -61,8 +61,8 @@ const previewModules: PreviewModule[] = [
     title: 'Site Surveys',
     tagline: 'Field data that sells',
     description:
-      'Run structured surveys with measurements, shadow analysis, GPS, photo categories and checklist-backed reports.',
-    highlights: ['Measurement capture', 'Photo categories', 'Survey PDF report'],
+      'Run structured surveys with measurements, shadow analysis, GPS, photo categories and checklist-backed reports — ready to feed 2D/3D roof design.',
+    highlights: ['Measurement capture', 'Design-ready data', 'Survey PDF report'],
     youtubeUrl: 'https://youtu.be/rH67uijtuvQ',
     accent: '#10b981',
     accentSoft: 'rgba(16,185,129,0.15)',
@@ -85,8 +85,8 @@ const previewModules: PreviewModule[] = [
     title: 'Projects',
     tagline: 'From approval to execution',
     description:
-      'Create projects from signed proposals, define milestones, assign owners, and track every stage until the job is ready for the field.',
-    highlights: ['Project creation', 'Milestone tracking', 'Team ownership'],
+      'Create projects from signed proposals, define milestones, assign owners, track procurement shortfalls, and keep customer status, quotations and invoices on one record.',
+    highlights: ['Milestone tracking', 'Procurement link', 'Customer record'],
     youtubeUrl: 'https://youtu.be/7Ad6NqLNZtI',
     accent: '#f43f5e',
     accentSoft: 'rgba(244,63,94,0.15)',
@@ -97,8 +97,8 @@ const previewModules: PreviewModule[] = [
     title: 'Installation',
     tagline: 'Crews, schedules, daily progress',
     description:
-      'Schedule installation crews, allot materials, capture daily field progress, and keep site execution visible to the office in real time.',
-    highlights: ['Crew scheduling', 'Material allotment', 'Live field progress'],
+      'Schedule installation crews, allot materials from warehouse stock, capture daily field progress, and keep site execution visible to the office in real time.',
+    highlights: ['Crew scheduling', 'Stock allotment', 'Live field progress'],
     youtubeUrl: 'https://youtu.be/c5UM6hMxXBw',
     accent: '#fb7185',
     accentSoft: 'rgba(251,113,133,0.15)',

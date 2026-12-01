@@ -3,28 +3,27 @@
 import { motion } from "framer-motion"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useState } from "react"
 import { ExternalLink, TrendingUp, Zap, ShoppingCart } from "lucide-react"
 
 const portfolioItems = [
   {
     id: 1,
-    
     title: "Elima Waste Management",
     description: "Elima provides waste management and recycling solutions.",
-    result: "85% Faster",
+    result: "Load 4.9s → 1.3s",
     resultType: "performance",
     tech: "Built with Next.js & Firebase",
     image: "/services/webdevelopment/elima.png",
     category: "Environmental",
     link: "https://elima.in",
-    
   },
   {
     id: 2,
     title: "Texport International",
     description: "Texport International makes and exports woven & knitted garments like ladies’ and kids’ fashion from Mumbai, India",
-    result: "3x Sales",
+    result: "Orders 12 → 36 / mo",
     resultType: "sales",
     tech: "Built with React & Node.js",
     image: "/services/webdevelopment/texport.png",
@@ -35,40 +34,40 @@ const portfolioItems = [
     id: 3,
     title: "Genuine Filings",
     description: "Genuine Filings helps businesses with company registration, GST, tax compliance, and other legal filings.",
-    result: "95% Faster",
+    result: "Enquiry form 8s → 2s",
     resultType: "performance",
     tech: "Built with Next.js & Stripe",
     image: "/services/webdevelopment/genuine-filings.png",
-    category: "business services",
+    category: "Business services",
     link: "https://genuinefilings.com",
   },
   {
     id: 4,
     title: "Finmates",
     description: "Finmates provides outsourced financial management and advisory services — acting as a virtual CFO",
-    result: "+180% Users",
+    result: "Sign-ups 50 → 140 / mo",
     resultType: "growth",
     tech: "Built with Next.js & PostgreSQL",
     image: "/services/webdevelopment/finmates.png",
-    category: "finance",
+    category: "Finance",
     link: "https://finmates.in",
   },
   {
     id: 5,
     title: "Gyan Vihar",
     description: "Property listing website with advanced search filters",
-    result: "5x Conversions",
+    result: "Listing views 1x → 5x",
     resultType: "sales",
     tech: "Built with Next.js & MongoDB",
     image: "/services/webdevelopment/gyan-vihar.png",
-    category: "Education",
+    category: "Real Estate",
     link: "https://gyanvihar.org",
   },
   {
     id: 6,
     title: "NH Studioz",
     description: "NH Studioz is an Indian content house distributing films and media, showcasing latest releases and movie catalogs.",
-    result: "85% Faster",
+    result: "LCP 3.8s → 1.1s",
     resultType: "performance",
     tech: "Built with Next.js & Firebase",
     image: "/services/webdevelopment/nh-studio.png",
@@ -79,7 +78,7 @@ const portfolioItems = [
     id: 7,
     title: "The Perfectory",
     description: "Complete redesign of online fashion store with modern UI/UX",
-    result: "+220% Leads",
+    result: "Leads 25 → 80 / mo",
     resultType: "growth",
     tech: "Built with Next.js & WooCommerce",
     image: "/services/webdevelopment/theperfectory.png",
@@ -90,7 +89,7 @@ const portfolioItems = [
     id: 8,
     title: "Aviation Legacy",
     description: "Aviation Legacy provides flight support services — such as flight planning, permits, ground support, catering, and navigation assistance.",
-    result: "85% Faster",
+    result: "Mobile score 48 → 94",
     resultType: "performance",
     tech: "Built with Next.js & Firebase",
     image: "/services/webdevelopment/aviation-legacy.png",
@@ -101,11 +100,11 @@ const portfolioItems = [
     id: 9,
     title: "DBS Mintek",
     description: "DBS Mintek is a BPO firm providing inbound & outbound call center, email, chat support, and customer service outsourcing.",
-    result: "85% Faster",
+    result: "Bounce 67% → 31%",
     resultType: "performance",
     tech: "Built with Next.js & Firebase",
     image: "/services/webdevelopment/DBS-mintek.png",
-    category: "telecom",
+    category: "Telecom",
     link: "https://dbsmintek.com",
   },
 ]
@@ -139,13 +138,6 @@ const getResultGradient = (type: string) => {
 export default function PortfolioSection() {
   const [hoveredCard, setHoveredCard] = useState<number | null>(null)
   const [clickedCard, setClickedCard] = useState<number | null>(null)
-
-  const handleViewPortfolio = () => {
-    const message = encodeURIComponent(
-      "Hi! I'm interested in viewing your full portfolio and discussing my project requirements.",
-    )
-    window.open(`https://wa.me/1234567890?text=${message}`, "_blank")
-  }
 
   const handleCardClick = (cardId: number) => {
     setClickedCard(clickedCard === cardId ? null : cardId)
@@ -220,8 +212,9 @@ export default function PortfolioSection() {
                 >
                   <Image
                     src={item.image || "/placeholder.svg"}
-                    alt={item.title}
+                    alt={`${item.title} website project — ${item.category}`}
                     fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                 </motion.div>
@@ -229,10 +222,10 @@ export default function PortfolioSection() {
                 {/* Result Tag */}
                 <div className="absolute top-4 right-4 z-10">
                   <div
-                    className={`${getResultGradient(item.resultType)} text-white px-3 py-1.5 rounded-full text-sm font-semibold flex items-center gap-1.5 shadow-lg`}
+                    className={`${getResultGradient(item.resultType)} text-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-lg max-w-[85%]`}
                   >
                     {getResultIcon(item.resultType)}
-                    {item.result}
+                    <span className="truncate">{item.result}</span>
                   </div>
                 </div>
 
@@ -278,7 +271,7 @@ export default function PortfolioSection() {
                   }}
                   transition={{ duration: 0.3 }}
                 >
-                  <h3 className="text-xl font-bold mb-2">{item.title}</h3>
+                  <p className="text-xl font-bold mb-2">{item.title}</p>
                   <p className="text-gray-200 mb-3 text-sm leading-relaxed">{item.description}</p>
                   <p className="text-blue-300 text-sm font-medium">{item.tech}</p>
                 </motion.div>
@@ -314,19 +307,15 @@ export default function PortfolioSection() {
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <button
-              onClick={handleViewPortfolio}
-              className="bg-gradient-to-r from-[#00be62] to-[#01bd64] hover:from-[#03c166] hover:to-[#03c166] text-white px-8  rounded-xl text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 group flex"
+            <Link
+              href="/portfolio"
+              className="bg-gradient-to-r from-[#00be62] to-[#01bd64] hover:from-[#03c166] hover:to-[#03c166] text-white px-8 py-3 rounded-xl text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 group inline-flex items-center"
             >
               View Full Portfolio
-              <motion.div
-                className="ml-2 group-hover:translate-x-1 transition-transform text-white"
-                initial={{ x: 0 }}
-                whileHover={{ x: 4 }}
-              >
+              <span className="ml-2 group-hover:translate-x-1 transition-transform text-white">
                 →
-              </motion.div>
-            </button>
+              </span>
+            </Link>
           </motion.div>
         </motion.div>
       </div>

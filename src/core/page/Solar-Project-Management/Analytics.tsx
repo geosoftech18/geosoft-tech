@@ -1,22 +1,22 @@
 'use client';
 
-import { TrendingUp, Users, FolderKanban, BarChart2, DollarSign, Wrench } from 'lucide-react';
+import { TrendingUp, Users, FolderKanban, DollarSign, Package, Monitor } from 'lucide-react';
 
 const reports = [
   { icon: TrendingUp, label: 'Lead Conversion Reports', value: 'Live', sub: 'source-to-win visibility', color: '#f97316' },
   { icon: Users, label: 'Team Performance', value: 'Role-wise', sub: 'assignment accountability', color: '#38bdf8' },
   { icon: FolderKanban, label: 'Project Status', value: 'End-to-end', sub: 'lead to QC tracking', color: '#10b981' },
-  { icon: BarChart2, label: 'Sales Reports', value: 'Faster', sub: 'follow-ups and meetings', color: '#f59e0b' },
-  { icon: DollarSign, label: 'Finance Dashboard', value: 'GST-ready', sub: 'quotation to invoice records', color: '#22c55e' },
-  { icon: Wrench, label: 'Installation Reports', value: 'Field-ready', sub: 'progress, materials and rework', color: '#8b5cf6' },
+  { icon: Package, label: 'Inventory & Procurement', value: 'Stock-aware', sub: 'shortfall, RFQ and PO', color: '#f59e0b' },
+  { icon: DollarSign, label: 'Finance Dashboard', value: 'GST-ready', sub: 'quotes, payments, invoices', color: '#22c55e' },
+  { icon: Monitor, label: 'RMS Monitoring', value: 'Live data', sub: 'plants, devices and alarms', color: '#8b5cf6' },
 ];
 
 const dashboardMetrics = [
   { label: 'Active Leads', value: '142', change: 'Tracked', positive: true },
-  { label: 'Surveys Pending', value: '18', change: 'Assigned', positive: true },
+  { label: 'Designs Ready', value: '26', change: '2D / 3D', positive: true },
   { label: 'Proposals Sent', value: '67', change: 'Live', positive: true },
-  { label: 'Projects Active', value: '38', change: 'Scheduled', positive: true },
-  { label: 'QC Reviews', value: '09', change: 'In queue', positive: false },
+  { label: 'Buy Requests', value: '14', change: 'Shortfall', positive: false },
+  { label: 'Plants on RMS', value: '31', change: 'Live', positive: true },
   { label: 'Invoices Raised', value: '24', change: 'This month', positive: true },
 ];
 
@@ -38,7 +38,7 @@ export default function Analytics() {
             <span className="text-gradient-solar">Every Day</span>
           </h2>
           <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-            Monitor lead progress, project execution, QC status, inventory movement and finance signals from one central dashboard.
+            Monitor leads, design status, procurement shortfalls, project execution, RMS alarms, inventory and finance from one central dashboard.
           </p>
         </div>
 

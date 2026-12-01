@@ -3,7 +3,7 @@
 import React, { useState } from "react"
 import { Button}  from "@/core/components/ui/button"
 import { Card, CardContent } from "@/core/components/card"
-import { Phone, Mail, MessageCircle, ArrowRight, CheckCircle, ChevronDown } from "lucide-react"
+import { Phone, Mail, MessageCircle, ArrowRight, CheckCircle, ChevronDown, MapPin } from "lucide-react"
 import { countries } from "./countries-data"
 
 const benefits = [
@@ -12,7 +12,7 @@ const benefits = [
   "SEO-optimized and mobile-responsive design",
   "Ongoing support and maintenance",
   "Competitive pricing with flexible packages",
-  "Local Mumbai expertise with global standards",
+  "Local Nagpur delivery with proven process",
 ]
 
 
@@ -271,27 +271,66 @@ export function CTASection() {
             Ready to Build Your Digital Presence?
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-primary-foreground/80 max-w-3xl mx-auto text-pretty">
-          Final Thoughts If you are looking for a trusted website designing company in Nagpur, 
-          GEO Softech is your perfect partner. With our experience, creative expertise, and advanced technologies, we deliver websites that don’t just look good but also grow your business. 
- 
+            Looking for a trusted website designing company in Nagpur? GEO Softech delivers websites that look
+            professional and grow enquiries — with clear pricing, timelines, and local support.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
-          <div>
-            <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-white">
-              We Don't Just Design Websites – We Create Digital Growth Engines
-            </h3>
-            <p className="text-sm sm:text-base text-primary-foreground/90 mb-6 sm:mb-8">
-            Whether you are a startup, SME, or large enterprise, we ensure that your website becomes your digital growth engine.  
-            </p>
-            <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
-              {benefits.map((benefit, index) => (
-                <div key={index} className="flex items-start gap-3">
-                  <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6 text-white flex-shrink-0 mt-0.5" />
-                  <span className="text-sm sm:text-base text-primary-foreground">{benefit}</span>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-start">
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-xl sm:text-2xl font-bold mb-4 text-white">
+                Talk to Our Team About Your Project
+              </h3>
+              <p className="text-sm sm:text-base text-primary-foreground/90 mb-6">
+                Whether you are a startup, SME, or enterprise, we help turn your website into a reliable lead channel.
+              </p>
+              <div className="space-y-3 sm:space-y-4 mb-6">
+                {benefits.map((benefit) => (
+                  <div key={benefit} className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6 text-white flex-shrink-0 mt-0.5" />
+                    <span className="text-sm sm:text-base text-primary-foreground">{benefit}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-white/20 bg-white/10 p-5 space-y-3">
+              <div className="flex items-start gap-3">
+                <MapPin className="h-5 w-5 text-white shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-white">Nagpur office</p>
+                  <p className="text-sm text-primary-foreground/90">
+                    3 Floor, P.R. Sathe Marg, Near Devi Ahilya Mandir, Dhantoli, Nagpur-440012
+                  </p>
+                  <p className="text-sm text-primary-foreground/90 mt-1">
+                    Consultations available by phone, WhatsApp, or video call.
+                  </p>
                 </div>
-              ))}
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="h-5 w-5 text-white shrink-0" />
+                <a href="tel:+917776085112" className="font-semibold text-white hover:underline">
+                  +91 77760 85112
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="h-5 w-5 text-white shrink-0" />
+                <a href="mailto:info@geosoftech.com" className="font-semibold text-white hover:underline">
+                  info@geosoftech.com
+                </a>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-white/20 bg-white shadow-lg">
+              <iframe
+                title="GEO Softech Nagpur office — Dhantoli"
+                src="https://www.google.com/maps?q=P.R.%20Sathe%20Marg%2C%20Near%20Devi%20Ahilya%20Mandir%2C%20Dhantoli%2C%20Nagpur%20440012&output=embed"
+                className="h-56 w-full border-0 sm:h-64"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
@@ -318,7 +357,9 @@ export function CTASection() {
 
           <Card className="bg-background/95 backdrop-blur border-primary-foreground/20">
             <CardContent className="p-6 sm:p-8">
-              <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-4 sm:mb-6">Get Your Free Consultation</h3>
+              <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-4 sm:mb-6">
+                Get Your Free Consultation
+              </h3>
               <form className="space-y-3 sm:space-y-4" onSubmit={handleSubmit}>
                 <div>
                   <input
@@ -383,26 +424,6 @@ export function CTASection() {
               )}
             </CardContent>
           </Card>
-        </div>
-
-        <div className="text-center mt-12 sm:mt-16">
-          <p className="text-sm sm:text-base text-primary-foreground/80 mb-4">
-            📞 Let's build your digital presence today! Contact GEO Softech for a free consultation.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm">
-            <div className="flex items-center gap-2">
-              <Phone className="h-3 w-3 sm:h-4 sm:w-4 text-white" />
-              <span className="text-white">+91 7776085112</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Mail className="h-3 w-3 sm:h-4 sm:w-4 text-white" />
-              <span className="text-white">info@geosoftech.com</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <MessageCircle className="h-3 w-3 sm:h-4 sm:w-4 text-white" />
-              <span className="text-white">WhatsApp Available</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>

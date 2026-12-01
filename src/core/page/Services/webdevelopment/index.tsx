@@ -85,6 +85,20 @@ export default function Home() {
         <PortfolioSection />
         <TestimonialsSection />
         <TechnologyStackSection />
+        <section className="border-t border-gray-100 bg-gray-50 py-8 sm:py-10">
+          <div className="container mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+            <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
+              Building in central India? Explore{" "}
+              <a
+                href="/services/webdevelopment/development-in-nagpur"
+                className="font-medium text-[#00bf62] underline underline-offset-2 hover:text-[#00994e]"
+              >
+                custom websites for Nagpur businesses
+              </a>{" "}
+              — local delivery, clear pricing, and conversion-focused web design.
+            </p>
+          </div>
+        </section>
         <ServiceLocationInterlinks />
         <FAQSection />
     
