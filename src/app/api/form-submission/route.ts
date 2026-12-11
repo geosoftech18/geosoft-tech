@@ -29,6 +29,7 @@ type FormData = {
 export async function POST(req: Request) {
   try {
     const formData: FormData = await req.json();
+    const pageSource = req.headers.get('referer') || 'Unknown page';
     
     // Validate required fields
     if (!formData.name || !formData.email || !formData.phone || !formData.projectType) {
@@ -93,6 +94,7 @@ export async function POST(req: Request) {
           <h3 style="color: #1e40af; margin-top: 0;">Project Details</h3>
           <p><strong>Service:</strong> ${formData.selectedService}</p>
           <p><strong>Project Type:</strong> ${formData.projectType}</p>
+          <p><strong>Page source:</strong> ${pageSource}</p>
         </div>
 
         <div style="margin-top: 30px; padding: 15px; background: #e0f2fe; border-radius: 8px; border-left: 4px solid #0284c7;">

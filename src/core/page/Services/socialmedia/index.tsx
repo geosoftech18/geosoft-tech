@@ -511,17 +511,8 @@ export default function DigitalMarketingService() {
 
     window.addEventListener("scroll", handleScroll)
 
-    const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY <= 0 && !showMultiStepForm && !showExitIntent) {
-        setShowExitIntent(true)
-      }
-    }
-
-    document.addEventListener("mouseleave", handleMouseLeave)
-
     return () => {
       window.removeEventListener("scroll", handleScroll)
-      document.removeEventListener("mouseleave", handleMouseLeave)
     }
   }, [showScrollForm, showMultiStepForm, showExitIntent])
 

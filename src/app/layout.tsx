@@ -4,6 +4,7 @@ import './globals.css';
 import { root_meta_data } from '@/seo';
 import Navbar from '@/core/components/Navbar';
 import Footer from '@/core/common/Footer';
+import SiteEngagementPopups from '@/core/components/engagement/SiteEngagementPopups';
 import Script from 'next/script';
 import { SiteOrganizationSchema } from '@/seo/SiteOrganizationSchema';
 
@@ -86,6 +87,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <SiteEngagementPopups />
         <Footer />
         <SiteOrganizationSchema />
 

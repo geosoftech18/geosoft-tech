@@ -9,7 +9,6 @@ import Solutions from '@/core/page/Solar-Project-Management/Solutions';
 import Analytics from '@/core/page/Solar-Project-Management/Analytics';
 import WhyUs from '@/core/page/Solar-Project-Management/WhyUs';
 import DemoForm from '@/core/page/Solar-Project-Management/DemoForm';
-import SolarEngagementPopups from '@/core/page/Solar-Project-Management/SolarEngagementPopups';
 
 import { Calendar, ChevronRight, Phone, Sun } from 'lucide-react';
 
@@ -25,7 +24,6 @@ export default function Home() {
       <Solutions />
       <Analytics />
       <WhyUs />
-      <SolarEngagementPopups />
 
       {/* Demo CTA Section */}
       <section id="demo" className="py-24 bg-[#080e1a] relative overflow-hidden">

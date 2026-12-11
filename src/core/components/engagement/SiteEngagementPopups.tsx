@@ -1,50 +1,56 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 import LeadFormPopup from '@/core/page/Solar-Project-Management/LeadFormPopup';
 import WhatsAppPopup from '@/core/page/Solar-Project-Management/WhatsAppPopup';
 
-/** Lead / contact form popup */
-const LEAD_DELAY_MS = 60_000;
-/** WhatsApp popup — independent timer so it always fires */
+/** WhatsApp popup delay after page load */
 const WHATSAPP_DELAY_MS = 7_000;
+/** Lead / contact form popup delay after page load */
+const LEAD_DELAY_MS = 60_000;
 
-export default function SolarEngagementPopups() {
+export default function SiteEngagementPopups() {
+  const pathname = usePathname();
   const [leadOpen, setLeadOpen] = useState(false);
   const [whatsappOpen, setWhatsappOpen] = useState(false);
   const [whatsappPending, setWhatsappPending] = useState(false);
+  const isAdmin = Boolean(pathname?.startsWith('/admin'));
 
   useEffect(() => {
-    const leadTimer = window.setTimeout(() => {
-      setWhatsappOpen(false);
-      setLeadOpen(true);
-    }, LEAD_DELAY_MS);
+    if (isAdmin) return;
+
+    setLeadOpen(false);
+    setWhatsappOpen(false);
+    setWhatsappPending(false);
 
     const whatsappTimer = window.setTimeout(() => {
       setWhatsappPending(true);
     }, WHATSAPP_DELAY_MS);
 
-    return () => {
-      window.clearTimeout(leadTimer);
-      window.clearTimeout(whatsappTimer);
-    };
-  }, []);
+    const leadTimer = window.setTimeout(() => {
+      setWhatsappOpen(false);
+      setLeadOpen(true);
+    }, LEAD_DELAY_MS);
 
-  // Open WhatsApp once its timer fires and the lead form is not covering it
+    return () => {
+      window.clearTimeout(whatsappTimer);
+      window.clearTimeout(leadTimer);
+    };
+  }, [isAdmin, pathname]);
+
   useEffect(() => {
     if (!whatsappPending || leadOpen || whatsappOpen) return;
     setWhatsappOpen(true);
     setWhatsappPending(false);
   }, [whatsappPending, leadOpen, whatsappOpen]);
 
-  const closeLead = () => {
-    setLeadOpen(false);
-  };
+  if (isAdmin) return null;
 
   return (
     <>
-      <LeadFormPopup open={leadOpen} onClose={closeLead} />
+      <LeadFormPopup open={leadOpen} onClose={() => setLeadOpen(false)} />
       <WhatsAppPopup open={whatsappOpen} onClose={() => setWhatsappOpen(false)} />
     </>
   );

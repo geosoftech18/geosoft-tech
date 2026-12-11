@@ -129,7 +129,7 @@ export default function ModuleIconShowcase() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-lg shadow-slate-200/60 sm:p-6 md:p-8">
+        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-lg shadow-slate-200/60 sm:p-6 md:p-8">
           <Swiper
             spaceBetween={12}
             slidesPerView={3}
@@ -142,7 +142,7 @@ export default function ModuleIconShowcase() {
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
             }}
-            className="module-icon-showcase-swiper !overflow-visible"
+            className="module-icon-showcase-swiper !overflow-hidden"
           >
             {modules.map((mod, index) => {
               const Icon = mod.icon;
@@ -229,6 +229,10 @@ export default function ModuleIconShowcase() {
             color: currentColor !important;
             width: 1.25rem !important;
             height: 1.25rem !important;
+          }
+          .module-icon-showcase-swiper,
+          .module-icon-showcase-swiper .swiper-wrapper {
+            overflow: hidden !important;
           }
         `}</style>
 

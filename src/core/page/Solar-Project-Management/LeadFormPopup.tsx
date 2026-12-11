@@ -2,8 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { usePathname } from 'next/navigation';
 import { CheckCircle2, ChevronDown, Loader2, Mail, User, X } from 'lucide-react';
 import { countries } from '@/core/page/Services/webdevelopment/nagpur/countries-data';
+import {
+  getEngagementContext,
+  type EngagementTheme,
+} from '@/core/components/engagement/page-engagement';
 
 type LeadFormPopupProps = {
   open: boolean;
@@ -26,10 +31,12 @@ function InternationalPhoneInput({
   value,
   onChange,
   disabled,
+  theme,
 }: {
   value: string;
   onChange: (fullPhone: string) => void;
   disabled?: boolean;
+  theme: EngagementTheme;
 }) {
   const [selectedCountry, setSelectedCountry] = useState(countries[0]);
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -101,7 +108,7 @@ function InternationalPhoneInput({
             type="button"
             disabled={disabled}
             onClick={() => setIsDropdownOpen((prev) => !prev)}
-            className="inline-flex h-12 items-center gap-2 rounded-l-xl border border-r-0 border-white/10 bg-white/5 !px-3 !py-0 text-white hover:bg-white/10 disabled:opacity-60"
+            className="inline-flex h-12 items-center gap-2 rounded-l-xl border border-r-0 border-white/10 bg-white/5 !px-3 !py-0 !text-white hover:bg-white/10 disabled:opacity-60"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -109,16 +116,19 @@ function InternationalPhoneInput({
               alt=""
               className="h-4 w-5 rounded-sm object-cover"
             />
-            <span className="text-sm font-medium text-slate-200">{selectedCountry.dialCode}</span>
+            <span className="text-sm font-medium text-white">{selectedCountry.dialCode}</span>
             <ChevronDown
-              className={`h-3.5 w-3.5 text-slate-400 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`}
+              className={`h-3.5 w-3.5 text-white/70 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`}
             />
           </button>
 
           {isDropdownOpen && (
-            <div className="absolute left-0 top-full z-50 mt-1 max-h-64 w-72 overflow-y-auto rounded-xl border border-white/10 bg-[#0d1629] shadow-2xl">
+            <div
+              className="absolute left-0 top-full z-50 mt-1 max-h-64 w-72 overflow-y-auto rounded-xl border border-white/10 shadow-2xl"
+              style={{ backgroundColor: theme.dropdownBg }}
+            >
               <div className="p-2">
-                <p className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                <p className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-wide text-white">
                   Select country
                 </p>
                 {countries.map((country) => (
@@ -130,7 +140,7 @@ function InternationalPhoneInput({
                       setIsDropdownOpen(false);
                       emitPhone(phoneNumber, country);
                     }}
-                    className={`flex w-full items-center gap-3 rounded-lg !bg-transparent !px-3 !py-2.5 text-left hover:!bg-white/5 ${
+                    className={`flex w-full items-center gap-3 rounded-lg !bg-transparent !px-3 !py-2.5 !text-white text-left hover:!bg-white/5 ${
                       selectedCountry.code === country.code ? '!bg-white/5' : ''
                     }`}
                   >
@@ -140,10 +150,10 @@ function InternationalPhoneInput({
                       alt=""
                       className="h-4 w-5 rounded-sm object-cover"
                     />
-                    <span className="min-w-0 flex-1 truncate text-sm text-slate-200">
+                    <span className="min-w-0 flex-1 truncate text-sm text-white">
                       {country.name}
                     </span>
-                    <span className="text-xs text-slate-500">{country.dialCode}</span>
+                    <span className="text-xs text-white/70">{country.dialCode}</span>
                   </button>
                 ))}
               </div>
@@ -158,7 +168,16 @@ function InternationalPhoneInput({
           value={formatPhoneNumber(phoneNumber)}
           onChange={(e) => handlePhoneChange(e.target.value)}
           placeholder="Phone number"
-          className="h-12 w-full flex-1 rounded-r-xl border border-white/10 bg-white/5 px-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 disabled:opacity-60"
+            className="h-12 w-full flex-1 rounded-r-xl border border-white/10 bg-white/5 px-4 text-sm !text-white outline-none placeholder:!text-white/50 disabled:opacity-60"
+          style={{ caretColor: '#fff' }}
+          onFocus={(e) => {
+            e.currentTarget.style.borderColor = theme.focusBorder;
+            e.currentTarget.style.boxShadow = `0 0 0 1px ${theme.focusRing}`;
+          }}
+          onBlur={(e) => {
+            e.currentTarget.style.borderColor = '';
+            e.currentTarget.style.boxShadow = '';
+          }}
           required
         />
       </div>
@@ -167,6 +186,17 @@ function InternationalPhoneInput({
 }
 
 export default function LeadFormPopup({ open, onClose }: LeadFormPopupProps) {
+  const pathname = usePathname();
+  const [currentPath, setCurrentPath] = useState(pathname || '');
+  const context = getEngagementContext(currentPath || pathname);
+  const theme = context.theme;
+
+  useEffect(() => {
+    const syncPath = () => setCurrentPath(window.location.pathname);
+    syncPath();
+    window.addEventListener('popstate', syncPath);
+    return () => window.removeEventListener('popstate', syncPath);
+  }, [pathname, open]);
   const [form, setForm] = useState<FormState>(empty);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -210,6 +240,15 @@ export default function LeadFormPopup({ open, onClose }: LeadFormPopupProps) {
           name: form.name.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),
+          serviceName: context.serviceName,
+          pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+          pagePath: pathname || (typeof window !== 'undefined' ? window.location.pathname : ''),
+          pageTitle: typeof document !== 'undefined' ? document.title : '',
+          pageSource:
+            typeof window !== 'undefined'
+              ? `${window.location.pathname}${window.location.search}`
+              : pathname || '',
+          referrer: typeof document !== 'undefined' ? document.referrer : '',
         }),
       });
 
@@ -230,8 +269,25 @@ export default function LeadFormPopup({ open, onClose }: LeadFormPopupProps) {
 
   if (!mounted || !open) return null;
 
+  const inputClassName =
+    'h-12 w-full rounded-xl border border-white/10 bg-white/5 pl-10 pr-4 text-sm !text-white outline-none placeholder:!text-white/50 disabled:opacity-60';
+
   return createPortal(
     <div className="fixed inset-0 z-[10050] flex items-end justify-center p-4 sm:items-center sm:p-6">
+      <style>{`
+        .site-lead-popup {
+          background-color: ${theme.bodyBg} !important;
+        }
+        .site-lead-popup-header {
+          background-color: ${theme.headerFrom} !important;
+          background-image: linear-gradient(135deg, ${theme.headerFrom}, ${theme.headerVia}, ${theme.headerTo}) !important;
+        }
+        .site-lead-popup-submit {
+          background-color: ${theme.buttonFrom} !important;
+          background-image: linear-gradient(90deg, ${theme.buttonFrom}, ${theme.buttonTo}) !important;
+          color: #fff !important;
+        }
+      `}</style>
       <button
         type="button"
         aria-label="Close lead form backdrop"
@@ -245,23 +301,28 @@ export default function LeadFormPopup({ open, onClose }: LeadFormPopupProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="solar-lead-popup-title"
-        className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#0d1629] shadow-2xl shadow-black/50"
+        className="site-lead-popup relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/10 shadow-2xl shadow-black/50"
+        style={{ backgroundColor: theme.bodyBg }}
       >
-        <div className="relative overflow-hidden bg-gradient-to-br from-orange-500 via-amber-500 to-orange-600 px-6 pb-8 pt-6">
+        <div
+          className="site-lead-popup-header relative overflow-hidden px-6 pb-8 pt-6"
+          style={{
+            backgroundColor: theme.headerFrom,
+            backgroundImage: `linear-gradient(135deg, ${theme.headerFrom}, ${theme.headerVia}, ${theme.headerTo})`,
+          }}
+        >
           <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
           <div className="absolute -bottom-10 left-8 h-24 w-24 rounded-full bg-white/10" />
 
           <div className="relative flex items-start justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-white/80">
-                Free consultation
+                {context.formEyebrow}
               </p>
               <h3 id="solar-lead-popup-title" className="mt-1 text-xl font-bold text-white">
-                Get Solar Platform Details
+                {context.formTitle}
               </h3>
-              <p className="mt-2 max-w-xs text-sm text-orange-50/90">
-                Share your details and our team will reach out with a personalised demo.
-              </p>
+              <p className="mt-2 max-w-xs text-sm text-white/90">{context.formDescription}</p>
             </div>
 
             <button
@@ -283,18 +344,21 @@ export default function LeadFormPopup({ open, onClose }: LeadFormPopupProps) {
                 <CheckCircle2 className="h-7 w-7 text-green-400" />
               </div>
               <h4 className="text-lg font-bold text-white">Details received</h4>
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-2 text-sm text-white/70">
                 A confirmation email is on its way. Our team will contact you soon.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="solar-lead-name" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <label
+                  htmlFor="solar-lead-name"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wide !text-white"
+                >
                   Name
                 </label>
                 <div className="relative">
-                  <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                  <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/70" />
                   <input
                     id="solar-lead-name"
                     name="name"
@@ -305,17 +369,28 @@ export default function LeadFormPopup({ open, onClose }: LeadFormPopupProps) {
                     value={form.name}
                     onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
                     placeholder="Your full name"
-                    className="h-12 w-full rounded-xl border border-white/10 bg-white/5 pl-10 pr-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 disabled:opacity-60"
+                    className={inputClassName}
+                    onFocus={(e) => {
+                      e.currentTarget.style.borderColor = theme.focusBorder;
+                      e.currentTarget.style.boxShadow = `0 0 0 1px ${theme.focusRing}`;
+                    }}
+                    onBlur={(e) => {
+                      e.currentTarget.style.borderColor = '';
+                      e.currentTarget.style.boxShadow = '';
+                    }}
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="solar-lead-email" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <label
+                  htmlFor="solar-lead-email"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wide !text-white"
+                >
                   Email
                 </label>
                 <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/70" />
                   <input
                     id="solar-lead-email"
                     name="email"
@@ -326,18 +401,27 @@ export default function LeadFormPopup({ open, onClose }: LeadFormPopupProps) {
                     value={form.email}
                     onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
                     placeholder="you@company.com"
-                    className="h-12 w-full rounded-xl border border-white/10 bg-white/5 pl-10 pr-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 disabled:opacity-60"
+                    className={inputClassName}
+                    onFocus={(e) => {
+                      e.currentTarget.style.borderColor = theme.focusBorder;
+                      e.currentTarget.style.boxShadow = `0 0 0 1px ${theme.focusRing}`;
+                    }}
+                    onBlur={(e) => {
+                      e.currentTarget.style.borderColor = '';
+                      e.currentTarget.style.boxShadow = '';
+                    }}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide !text-white">
                   Phone number
                 </label>
                 <InternationalPhoneInput
                   value={form.phone}
                   disabled={loading}
+                  theme={theme}
                   onChange={(phone) => setForm((prev) => ({ ...prev, phone }))}
                 />
               </div>
@@ -351,7 +435,11 @@ export default function LeadFormPopup({ open, onClose }: LeadFormPopupProps) {
               <button
                 type="submit"
                 disabled={loading || !form.name.trim() || !form.email.trim() || !form.phone.trim()}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:from-orange-400 hover:to-amber-400 disabled:cursor-not-allowed disabled:opacity-60"
+                className="site-lead-popup-submit inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-bold !text-white shadow-lg transition disabled:cursor-not-allowed disabled:opacity-60"
+                style={{
+                  backgroundColor: theme.buttonFrom,
+                  backgroundImage: `linear-gradient(90deg, ${theme.buttonFrom}, ${theme.buttonTo})`,
+                }}
               >
                 {loading ? (
                   <>
@@ -367,7 +455,7 @@ export default function LeadFormPopup({ open, onClose }: LeadFormPopupProps) {
                 type="button"
                 disabled={loading}
                 onClick={onClose}
-                className="w-full !bg-transparent !px-0 !py-1 text-center text-xs font-medium !text-slate-500 hover:!text-slate-300 disabled:opacity-50"
+                className="w-full !bg-transparent !px-0 !py-1 text-center text-xs font-medium !text-white/70 hover:!text-white disabled:opacity-50"
               >
                 Maybe later
               </button>

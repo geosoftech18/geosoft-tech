@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { usePathname } from 'next/navigation';
 import { X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa6';
+import { getEngagementContext } from '@/core/components/engagement/page-engagement';
 
 const WHATSAPP_NUMBER = '917776085112';
-const WHATSAPP_MESSAGE =
-  "Hi! I'm interested in GEO Softech Solar Project Management. I'd like a free demo of the platform.";
 
 type WhatsAppPopupProps = {
   open: boolean;
@@ -15,6 +15,15 @@ type WhatsAppPopupProps = {
 };
 
 export default function WhatsAppPopup({ open, onClose }: WhatsAppPopupProps) {
+  const pathname = usePathname();
+  const [currentPath, setCurrentPath] = useState(pathname || '');
+  const context = getEngagementContext(
+    (typeof window !== 'undefined' ? window.location.pathname : '') || currentPath || pathname
+  );
+
+  useEffect(() => {
+    setCurrentPath(window.location.pathname);
+  }, [pathname, open]);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -23,7 +32,8 @@ export default function WhatsAppPopup({ open, onClose }: WhatsAppPopupProps) {
 
   if (!mounted || !open) return null;
 
-  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+  const message = context.whatsappMessage;
+  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
   return createPortal(
     <div className="fixed inset-0 z-[10050] flex items-end justify-center p-4 sm:items-center sm:p-6">
@@ -37,8 +47,9 @@ export default function WhatsAppPopup({ open, onClose }: WhatsAppPopupProps) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-labelledby="solar-whatsapp-popup-title"
-        className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#0d1629] shadow-2xl shadow-black/50"
+        aria-labelledby="site-whatsapp-popup-title"
+        className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/10 shadow-2xl shadow-black/50"
+        style={{ backgroundColor: context.theme.bodyBg }}
       >
         <div className="relative overflow-hidden bg-gradient-to-br from-[#25D366] via-[#1ebe57] to-[#128C7E] px-6 pb-8 pt-6">
           <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
@@ -53,7 +64,7 @@ export default function WhatsAppPopup({ open, onClose }: WhatsAppPopupProps) {
                 <p className="text-xs font-semibold uppercase tracking-wide text-white/80">
                   Chat with us
                 </p>
-                <h3 id="solar-whatsapp-popup-title" className="text-lg font-bold text-white">
+                <h3 id="site-whatsapp-popup-title" className="text-lg font-bold text-white">
                   Connect on WhatsApp
                 </h3>
               </div>
@@ -71,17 +82,7 @@ export default function WhatsAppPopup({ open, onClose }: WhatsAppPopupProps) {
         </div>
 
         <div className="space-y-5 px-6 py-6">
-          <p className="text-sm leading-relaxed text-slate-300">
-            Have questions about Solar Project Management? Message our team on WhatsApp for a
-            quick demo walkthrough.
-          </p>
-
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-              Message preview
-            </p>
-            <p className="text-sm leading-relaxed text-slate-200">{WHATSAPP_MESSAGE}</p>
-          </div>
+          <p className="text-sm leading-relaxed text-white/80">{context.whatsappBlurb}</p>
 
           <a
             href={href}
@@ -97,7 +98,7 @@ export default function WhatsAppPopup({ open, onClose }: WhatsAppPopupProps) {
           <button
             type="button"
             onClick={onClose}
-            className="w-full !bg-transparent !px-0 !py-1 text-center text-xs font-medium !text-slate-500 hover:!text-slate-300"
+            className="w-full !bg-transparent !px-0 !py-1 text-center text-xs font-medium !text-white/70 hover:!text-white"
           >
             Maybe later
           </button>

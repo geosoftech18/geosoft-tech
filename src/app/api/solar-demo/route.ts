@@ -63,6 +63,7 @@ export async function POST(req: Request) {
     const demoDate = clean(body.demo_date);
     const demoTime = clean(body.demo_time);
     const message = clean(body.message) || 'No message provided';
+    const pageSource = req.headers.get('referer') || 'Unknown page';
 
     if (!fullName || !email || !phone || !demoDate || !demoTime) {
       return NextResponse.json(
@@ -118,6 +119,7 @@ export async function POST(req: Request) {
             <tr><td style="padding:8px 0;font-weight:bold">Phone</td><td>${safe.phone}</td></tr>
             <tr><td style="padding:8px 0;font-weight:bold">Preferred date</td><td>${safe.demoDate}</td></tr>
             <tr><td style="padding:8px 0;font-weight:bold">Preferred time</td><td>${safe.demoTime}</td></tr>
+            <tr><td style="padding:8px 0;font-weight:bold">Page source</td><td>${escapeHtml(pageSource)}</td></tr>
           </table>
           <h3 style="margin:24px 0 8px;color:#c2410c">Message</h3>
           <div style="padding:16px;background:#fff7ed;border-left:4px solid #f97316;border-radius:6px">${safe.message}</div>
